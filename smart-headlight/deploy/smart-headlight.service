@@ -1,5 +1,5 @@
 [Unit]
-Description=Разумная сачыльная фара
+Description=Разумны сачыльны ліхтар
 After=multi-user.target
 
 [Service]
