@@ -1,0 +1,21 @@
+# Прыклад налад SearXNG. Скапіраваць у searxng/settings.yml побач з compose
+# і замяніць secret_key на свой выпадковы. Поўны settings.yml лепш узяць
+# з вобраза і правіць у ім гэтыя месцы, а не пісаць з нуля.
+general:
+  instance_name: "kruzhok-searx"
+  enable_metrics: false
+
+search:
+  safe_search: 1
+  autocomplete: ""
+  default_lang: "en"
+  formats:
+    - html
+    - json
+
+server:
+  # Ключ менавіта secret_key, не secret.
+  secret_key: "CHANGE_ME_random_string"
+  limiter: false
+  image_proxy: false
+  method: "GET"

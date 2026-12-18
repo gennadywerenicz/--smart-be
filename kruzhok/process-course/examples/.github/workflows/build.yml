@@ -1,0 +1,60 @@
+# Шаблон CI гуртка: зборка прашыўкі + тэсты без жалеза + праверка BOM.
+# Капіруецца ў корань праекта як .github/workflows/build.yml.
+# Перад выкарыстаннем:
+# - зафіксаваць версіі інструментаў тыя ж, што ў гуртку (вобраз/пакеты);
+# - староннія actions у рэальным праекце пініць па поўным SHA каміта,
+#   а не па тэгу: тэг можна перавясіць (supply chain);
+# - KiCad у CI цяжкі і версія ў apt старая: ERC/DRC у CI — толькі калі
+#   версія супадае з гуртковай, інакш праверкі лакальна (build_pcb.py).
+name: Build and test
+
+on:
+  push:
+  pull_request:
+
+# Мінімальныя правы токена: CI толькі чытае код.
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Устанавіць кампілятар ARM
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y gcc-arm-none-eabi make
+          arm-none-eabi-gcc --version
+
+      - name: Сабраць прашыўку
+        run: make -C fw
+
+      - name: Тэсты логікі без платы
+        run: |
+          python3 -m pip install --user "pytest>=7,<9" "pyserial>=3.5"
+          python3 -m pytest test_logic.py -v -m "not hardware"
+
+      - name: Праверка BOM
+        run: python3 check_bom.py bom.csv
+
+      - name: Артэфакт прашыўкі з хэшам
+        run: |
+          mkdir -p release
+          cp fw/build/fw.bin "release/fw_${{ github.sha }}.bin"
+          (cd release && sha256sum ./*.bin > SHA256SUMS)
+          cat release/SHA256SUMS
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: firmware-${{ github.sha }}
+          path: release/
+          # Артэфакты захоўваюцца абмежавана (па змаўчанні да 90 дзён):
+          # рэліз версіі дублююць у архіў праекта, а не спадзяюцца на CI.
+          retention-days: 30

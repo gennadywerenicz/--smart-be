@@ -1,0 +1,17 @@
+key,value,comment
+rent_monthly,0,арэнда бокса ў месяц
+utilities_monthly,0,камунальныя
+software_subscriptions_monthly,0,софт і падпіскі дыягностыкі
+communications_monthly,0,сувязь і інтэрнэт
+accounting_monthly,0,бухгалтэрыя і банк
+insurance_monthly,0,страхаванне
+other_fixed_monthly,0,іншыя пастаянныя
+desired_income_monthly,0,жаданы даход выканаўцы
+taxes_fees_reserve_monthly,0,рэзерв на падаткі і зборы па сваёй форме працы
+tool_purchase_total,0,кошт інструмента і абсталявання
+tool_life_months,60,тэрмін службы інструмента ў месяцах
+consumables_monthly,0,расходнікі ў месяц
+working_days_month,20,працоўных дзён у месяцы
+hours_day,8,гадзін у дзень
+billable_ratio,0.6,доля аплачваемага часу 0..1
+warranty_and_development_percent,15,запас на гарантыю і развіццё ў працэнтах

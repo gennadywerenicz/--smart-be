@@ -1,0 +1,40 @@
+# Зборка прашыўкі. Рэлізны .bin/.hex захоўваць асобна, не ў build/.
+build/
+*.o
+*.d
+*.elf
+*.map
+*.bin
+*.hex
+
+# IDE
+.vscode/
+.idea/
+*.code-workspace
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.pytest_cache/
+
+# KiCad: зыходнікі пакідаем, смецце прыбіраем
+*-backups/
+*.kicad_pcb-bak
+fp-info-cache
+
+# Логі, кэшы, лакальныя базы
+*.log
+cache_searx/
+*.db
+
+# Сакрэты: у рэпазіторыі толькі config.example.* з плэйсхолдарамі
+config.h
+config.py
+.env
+*.key
+
+# АС
+.DS_Store
+Thumbs.db

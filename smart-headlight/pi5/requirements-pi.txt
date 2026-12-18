@@ -1,0 +1,4 @@
+# Pi 5: picamera2 ставіцца з apt (python3-picamera2), venv з
+# --system-site-packages. ultralytics і вагі мадэлі дадаюцца
+# пасля выбару мадэлі і замеру затрымкі на CPU.
+pyserial>=3.5

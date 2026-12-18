@@ -1,0 +1,6 @@
+pyserial>=3.5,<4
+paho-mqtt>=2.1,<3
+requests>=2.31,<3
+# Толькі для plot.py, на слабым ПК можна без яго (CSV + LibreOffice):
+# matplotlib>=3.8,<4
+# pandas у базавы набор не ўваходзіць: цяжкі, для логаў хапае csv

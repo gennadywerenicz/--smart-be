@@ -1,0 +1,20 @@
+services:
+  searxng:
+    image: searxng/searxng:latest
+    container_name: kruzhok-searxng
+    restart: unless-stopped
+    environment:
+      - SEARXNG_BASE_URL=http://127.0.0.1:8080/
+    volumes:
+      - ./searxng:/etc/searxng:rw
+    ports:
+      # Толькі лакальна. Вонкі без абароны (пароль, reverse proxy) не адкрываць.
+      - "127.0.0.1:8080:8080"
+    cap_drop:
+      - ALL
+    cap_add:
+      - CHOWN
+      - SETGID
+      - SETUID
+    # Healthcheck не задаём: у вобразе можа не быць wget/curl.
+    # Праверка звонку: curl -s http://127.0.0.1:8080/healthz

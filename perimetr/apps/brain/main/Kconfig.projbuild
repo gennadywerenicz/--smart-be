@@ -1,0 +1,19 @@
+menu "ПЕРЫМЕТР: Мозг"
+
+    config PERIMETR_WIFI_SSID
+        string "Дамашні Wi-Fi SSID (пусто = кропка налады PERIMETR-SETUP)"
+        default ""
+
+    config PERIMETR_WIFI_PASSWORD
+        string "Пароль дамашняга Wi-Fi"
+        default ""
+
+    config PERIMETR_TELEGRAM_TOKEN
+        string "Telegram bot token (пусто = Telegram выключаны)"
+        default ""
+
+    config PERIMETR_TELEGRAM_CHAT_ID
+        string "Telegram chat ID"
+        default ""
+
+endmenu

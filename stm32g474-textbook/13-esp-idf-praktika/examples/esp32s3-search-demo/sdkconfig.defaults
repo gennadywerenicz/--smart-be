@@ -1,0 +1,3 @@
+# Прыклад разлічн на ESP32-S3. PSRAM уключаецца пад канкрэтную плату:
+# CONFIG_SPIRAM=y
+# CONFIG_SPIRAM_MODE_OCT=y
